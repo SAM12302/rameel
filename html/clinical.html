@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Visit Reason Predictor</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="branding">CureMD</div>
+        <div class="subtitle">SEAL-Clinical Visit Reasons</div>
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2V4M10 16V18M4 10H2M18 10H16M15.657 4.343L14.243 5.757M5.757 14.243L4.343 15.657M15.657 15.657L14.243 14.243M5.757 5.757L4.343 4.343M14 10C14 12.2091 12.2091 14 10 14C7.79086 14 6 12.2091 6 10C6 7.79086 7.79086 6 10 6C12.2091 6 14 7.79086 14 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    <div class="container">
+        <div class="main-content">
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="insert-button-wrapper">
+                <button id="insertButton" class="insert-button" title="Insert from Excel">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                    <span class="button-label">Select from Excel</span>
+                <div id="excelDropdown" class="excel-dropdown">
+                    <div class="excel-dropdown-header">Select from Excel:</div>
+                    <select id="excelSelect">
+                        <option value="">-- Select from Excel data --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Type your visit reason..." 
+                    autocomplete="off"
+                >
+                <div id="actualCategoryDisplay" class="actual-category-display" style="display: none;">
+                    <span class="category-label">Actual Category:</span>
+                    <span id="actualCategoryValue" class="category-value"></span>
+                </div>
+            </div>
+            <button id="sendButton">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            </div>
+            <div class="model-selector-container">
+                <label for="modelSelect">Model:</label>
+                <select id="modelSelect">
+                    <option value="base">llama1B</option>
+                    <option value="seal">llama1B(SEAL)</option>
+                </select>
+                <label class="compare-checkbox-label">
+                    <input type="checkbox" id="compareModels" />
+                    <span>Compare All Models</span>
+                </label>
+            </div>
+        </div>
+        <div class="categories-panel">
+            <div class="categories-header">
+                <h3>Prediction Categories</h3>
+            </div>
+            <div class="categories-list" id="categoriesList">
+                <div class="category-item">follow_up</div>
+                <div class="category-item">new_patient</div>
+                <div class="category-item">established_patient</div>
+                <div class="category-item">office_visit</div>
+                <div class="category-item">home_visit</div>
+                <div class="category-item">consultation</div>
+                <div class="category-item">telemedicine</div>
+                <div class="category-item">injections_vaccines</div>
+                <div class="category-item">diagnostic_tests</div>
+                <div class="category-item">procedures_surgery</div>
+                <div class="category-item">wellness</div>
+                <div class="category-item">pain_injury</div>
+                <div class="category-item">medication</div>
+                <div class="category-item">in_patient</div>
+                <div class="category-item">treatment</div>
+                <div class="category-item">counseling_therapy</div>
+                <div class="category-item">physical_therapy</div>
+                <div class="category-item">other</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/script.js"></script>
+</body>
+</html>
